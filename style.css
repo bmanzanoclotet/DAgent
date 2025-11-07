@@ -1,0 +1,306 @@
+body {
+    font-family: 'Open Sans Light', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Open Sans Light */
+    font-weight: 300; /* Light weight */
+    display: flex;
+    flex-direction: column;
+    /* Removed align-items: center; and justify-content: center; to allow main-layout to stretch */
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f2f5; /* Light background */
+    color: #333;
+    /* Removed overflow: hidden to allow content to potentially scroll if needed */
+}
+
+.main-layout {
+    display: flex;
+    width: 100%;
+    /* Removed max-width to allow it to take full width */
+    height: 100vh; /* Fill viewport height */
+    overflow: hidden; /* Hide overflow for the main layout */
+}
+
+.sidebar {
+    width: 250px; /* Fixed width for sidebar */
+    background: rgba(255, 255, 255, 0.7); /* Semi-transparent white background */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* Make sidebar a flex column */
+    align-items: flex-start;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    z-index: 2; /* Ensure sidebar is above chat-container */
+}
+
+.agent-description {
+    margin: 20px 0;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 10px;
+    text-align: center;
+    font-size: 0.9em;
+    color: #555;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.agent-description p {
+    margin: 0;
+}
+
+.new-conversation-button {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #8CC63F, #007C89); /* Deloitte green gradient */
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%; /* Full width within sidebar */
+    text-align: center;
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+.new-conversation-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0.9;
+}
+
+.edit-agent-button {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 700;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #007C89, #8CC63F); /* Reversed gradient or different shade for distinction */
+    color: white;
+    border: none;
+    border-radius: 0; /* Make it rectangular */
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%; /* Full width within sidebar */
+    text-align: center;
+    text-decoration: none; /* Remove underline from anchor tag */
+    margin-top: auto; /* Push to the bottom of the sidebar */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+}
+
+.edit-agent-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0.9;
+}
+
+.chat-container {
+    flex-grow: 1; /* Take remaining space */
+    background: transparent; /* Remove solid background */
+    border-radius: 0; /* Remove border-radius as it's part of main-layout now */
+    box-shadow: none; /* Remove box shadow */
+    backdrop-filter: blur(0px); /* Reduce blur on container itself */
+    -webkit-backdrop-filter: blur(0px);
+    border: none; /* Remove border */
+    max-width: 600px; /* Reintroduce max-width for centering */
+    margin: 0 auto; /* Center the chat container */
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Fill viewport height */
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-family: 'Open Sans', sans-serif; /* Regular Open Sans for title */
+    font-weight: 700; /* Bold weight */
+    color: #8CC63F; /* Deloitte Green */
+    text-align: center;
+    padding: 15px;
+    margin: 0;
+    border-bottom: none; /* Remove border from h1 */
+    font-size: 1.8em;
+    text-shadow: 0 0 3px rgba(140, 198, 63, 0.5);
+    position: sticky; /* Pin to top */
+    top: 0;
+    background: transparent; /* Make h1 background transparent */
+    z-index: 10;
+}
+
+.chat-box {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    max-height: none; /* Allow chat box to grow and scroll */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    background: transparent; /* Make chat box background transparent */
+    display: flex; /* Make chat-box a flex container */
+    flex-direction: column; /* Arrange messages in a column */
+}
+
+.message {
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    word-wrap: break-word;
+    background: rgba(255, 255, 255, 0.6); /* Glassy message background */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    display: inline-block; /* Allow it to shrink to content width */
+    max-width: 70%; /* Re-added max-width to prevent overly long messages */
+}
+
+.message.user {
+    background: linear-gradient(135deg, rgba(140, 198, 63, 0.2), rgba(0, 124, 137, 0.2)); /* User message gradient with Deloitte greens */
+    color: #333;
+    align-self: flex-end;
+    margin-left: auto;
+    border: 1px solid rgba(140, 198, 63, 0.3);
+}
+
+.message.bot {
+    background: rgba(240, 240, 240, 0.7); /* Light bot message background */
+    color: #333;
+    align-self: flex-start;
+    margin-right: auto;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Adjust spacing for markdown-rendered content within bot messages */
+.message.bot p {
+    margin: 0; /* Remove default paragraph margins */
+    padding: 0;
+}
+.message.bot ul, .message.bot ol {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    padding-left: 20px;
+}
+.message.bot li {
+    margin-bottom: 3px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    background: transparent; /* Make chat input background transparent */
+    position: sticky; /* Pin to bottom */
+    bottom: 0;
+    background: transparent; /* Make chat input background transparent */
+    z-index: 10;
+}
+
+.chat-input input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 25px;
+    margin-right: 10px;
+    font-size: 16px;
+    font-family: 'Open Sans', sans-serif; /* Apply Open Sans to input text */
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.chat-input input::placeholder {
+    font-family: 'Open Sans', sans-serif; /* Apply Open Sans to placeholder text */
+    color: rgba(51, 51, 51, 0.6);
+}
+
+.chat-input input:focus {
+    border-color: #007C89; /* Darker Deloitte Green */
+}
+
+.chat-input button {
+    font-family: 'Open Sans', sans-serif; /* Regular Open Sans for button */
+    font-weight: 700; /* Bold weight */
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #8CC63F, #007C89); /* Button gradient with Deloitte greens */
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.chat-input button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0.9;
+}
+
+/* Scrollbar styling for WebKit browsers */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent; /* Make scrollbar track transparent */
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(140, 198, 63, 0.5); /* Deloitte Green with transparency */
+    border-radius: 10px;
+    border: 2px solid transparent; /* Add transparent border for glassy effect */
+    background-clip: content-box; /* Ensure border doesn't interfere with thumb color */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8CC63F; /* Solid Deloitte Green on hover */
+}
+
+.thinking-animation {
+    align-self: flex-start;
+    margin-right: auto;
+    margin-bottom: 10px;
+    padding: 0; /* Remove padding */
+    border-radius: 0; /* Remove border-radius */
+    background: transparent; /* Make background transparent */
+    border: none; /* Remove border */
+    box-shadow: none; /* Remove box-shadow */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px; /* Reduced width */
+    height: 25px; /* Reduced height */
+}
+
+.thinking-animation .dot {
+    width: 6px;
+    height: 6px;
+    background-color: #007C89; /* Deloitte Green */
+    border-radius: 50%;
+    margin: 0 3px; /* Reduced margin */
+    animation: bounce 1.4s infinite ease-in-out;
+}
+
+.thinking-animation .dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.thinking-animation .dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+.thinking-animation .dot:nth-child(3) {
+    animation-delay: 0s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+}
