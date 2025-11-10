@@ -14,9 +14,15 @@ body {
 .main-layout {
     display: flex;
     width: 100%;
-    /* Removed max-width to allow it to take full width */
     height: 100vh; /* Fill viewport height */
     overflow: hidden; /* Hide overflow for the main layout */
+}
+
+.right-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Take remaining space */
+    height: 100%; /* Fill height of main-layout */
 }
 
 .sidebar {
@@ -104,14 +110,33 @@ body {
     backdrop-filter: blur(0px); /* Reduce blur on container itself */
     -webkit-backdrop-filter: blur(0px);
     border: none; /* Remove border */
-    max-width: 600px; /* Reintroduce max-width for centering */
-    margin: 0 auto; /* Center the chat container */
+    /* Removed max-width and margin: 0 auto; from here */
     display: flex;
     flex-direction: column;
-    height: 100vh; /* Fill viewport height */
     overflow: hidden;
     position: relative;
     z-index: 1;
+    width: 100%; /* Ensure it takes full width of right-content */
+}
+
+.chat-content-wrapper {
+    max-width: 700px; /* Increased width for chat and messages container */
+    margin: 0 auto; /* Center the chat content */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Allow it to grow within chat-container */
+    width: 100%; /* Ensure it takes full width up to max-width */
+}
+
+.header-background {
+    position: sticky; /* Pin to top */
+    top: 0;
+    background: rgba(255, 255, 255, 0.8); /* Semi-transparent white background for header */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Shadow for the header */
+    z-index: 1; /* Ensure header is behind sidebar */
+    width: 100%; /* Occupy full width of its parent (.right-content) */
+    box-sizing: border-box; /* Include padding in width calculation */
+    padding: 15px; /* Add padding to the header background */
 }
 
 h1 {
@@ -119,15 +144,10 @@ h1 {
     font-weight: 700; /* Bold weight */
     color: #8CC63F; /* Deloitte Green */
     text-align: center;
-    padding: 15px;
-    margin: 0;
-    border-bottom: none; /* Remove border from h1 */
+    /* Removed padding, margin, border-bottom as they are now on .header-background or not needed */
     font-size: 1.8em;
-    text-shadow: 0 0 3px rgba(140, 198, 63, 0.5);
-    position: sticky; /* Pin to top */
-    top: 0;
-    background: transparent; /* Make h1 background transparent */
-    z-index: 10;
+    text-shadow: none; /* Removed black outline */
+    margin: 0; /* Ensure no default margin on h1 */
 }
 
 .chat-box {
@@ -139,6 +159,8 @@ h1 {
     background: transparent; /* Make chat box background transparent */
     display: flex; /* Make chat-box a flex container */
     flex-direction: column; /* Arrange messages in a column */
+    width: 100%; /* Ensure it takes full width of chat-content-wrapper */
+    box-sizing: border-box; /* Include padding in width calculation */
 }
 
 .message {
@@ -194,6 +216,8 @@ h1 {
     bottom: 0;
     background: transparent; /* Make chat input background transparent */
     z-index: 10;
+    width: 100%; /* Ensure it takes full width of chat-content-wrapper */
+    box-sizing: border-box; /* Include padding in width calculation */
 }
 
 .chat-input input {
