@@ -79,7 +79,7 @@ body {
 
 .edit-agent-button {
     font-family: 'Open Sans', sans-serif;
-    font-weight: 700;
+    font-weight: normal; /* Changed to normal */
     padding: 10px 20px;
     background: linear-gradient(135deg, #007C89, #8CC63F); /* Reversed gradient or different shade for distinction */
     color: white;
@@ -140,14 +140,17 @@ body {
 }
 
 h1 {
-    font-family: 'Open Sans', sans-serif; /* Regular Open Sans for title */
-    font-weight: 700; /* Bold weight */
+    font-family: 'Montserrat', sans-serif; /* Changed to Montserrat */
+    font-weight: 300; /* Montserrat Light */
     color: #8CC63F; /* Deloitte Green */
     text-align: center;
-    /* Removed padding, margin, border-bottom as they are now on .header-background or not needed */
     font-size: 1.8em;
     text-shadow: none; /* Removed black outline */
     margin: 0; /* Ensure no default margin on h1 */
+}
+
+h1 strong {
+    font-weight: 700; /* Montserrat Bold for n8n */
 }
 
 .chat-box {
